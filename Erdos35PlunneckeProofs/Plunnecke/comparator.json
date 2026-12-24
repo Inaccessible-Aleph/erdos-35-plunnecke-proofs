@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos35PlunneckeProofs.Plunnecke.Challenge",
+  "solution_module": "Erdos35PlunneckeProofs.Plunnecke.Solution",
+  "theorem_names": [
+    "Erdos35.erdos_35.variants.plunnecke"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

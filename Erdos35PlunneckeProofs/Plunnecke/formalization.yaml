@@ -1,0 +1,141 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 35: Plünnecke's inequality for Schnirelmann density"
+  description: >-
+    Proves Plünnecke's theorem (1970): if B ⊆ ℕ is an additive basis of order k with 0 ∈ B and
+    A ⊆ ℕ has positive Schnirelmann density d_s(A) > 0, then d_s(A + B) ≥ d_s(A)^(1 - 1/k). The
+    formalization establishes Plünnecke's full magnification ratio theorem D_i(G) ≥ D_h(G)^(i/h)
+    for finite commutative layered directed graphs via Petridis's (2011) weighted minimum-separator
+    pull-down proof, and bridges it to Schnirelmann density via the reversed truncated addition
+    graph on {1, ..., N}.
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 35"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/35"
+    type: "web discussion"
+    location: "Problem 35"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 35 and Plünnecke's stronger inequality d_s(A + B) ≥ d_s(A)^(1 - 1/k).
+  - title: "Eine zahlentheoretische Anwendung der Graphentheorie"
+    authors:
+      - "Helmut Plünnecke"
+    id: "https://doi.org/10.1515/crll.1970.243.171"
+    type: "paper"
+    location: "J. Reine Angew. Math. 243 (1970), 171–183"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Original proof of d_s(A + B) ≥ d_s(A)^(1 - 1/k) via commutative layered directed graphs.
+  - title: "An application of graph theory to additive number theory"
+    authors:
+      - "Imre Z. Ruzsa"
+    id: "https://www.erdosproblems.com/35"
+    type: "paper"
+    location: "Scientia, Ser. A, 3 (1989), 97–109"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Streamlined graph-theoretic exposition of Plünnecke's magnification ratio inequality and
+      observation that Plünnecke's theorem implies Erdős Problem 35.
+  - title: "Plünnecke's Inequality"
+    authors:
+      - "Giorgis Petridis"
+    id: "https://arxiv.org/abs/1101.2532"
+    type: "preprint"
+    location: "Sections 2–3 (Theorem 1.1, Lemmas 3.3, 3.5, 3.6, Corollary 3.4)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Weighted commutative graph minimum-separator pull-down proof of Plünnecke's full
+      magnification ratio theorem D_i(G) ≥ D_h(G)^(i/h) used in this formalization.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/35.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/35.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos35.erdos_35.variants.plunnecke` verbatim from `35.lean` and
+      `Set.IsMulBasisOfOrder` / `Set.IsAddBasisOfOrder` verbatim from
+      `FormalConjecturesForMathlib/Combinatorics/Additive/Basis.lean` at commit e1528c85.
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B13"
+    - "11B05"
+    - "05C20"
+
+status:
+  scope: >-
+    Proves `Erdos35.erdos_35.variants.plunnecke` across four modular theory files
+    (`CommutativeGraph`, `WeightedSeparator`, `Magnification`, `SchnirelmannBridge`) plus the
+    Palomar Challenge/Solution pair under pure canonical Mathlib v4.36.0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos35.erdos_35.variants.plunnecke"
+      file: "Erdos35PlunneckeProofs/Plunnecke/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos35PlunneckeProofs/Plunnecke/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Antigravity"
+      tool_setup: >-
+        Literature alignment, modular architecture design, Lean 4 formalization, Mathlib API
+        verification, and red-team audit conducted with Antigravity under strict Lean 4 compiler
+        verification (`-Dwarn.sorry=true -DwarningAsError=true`), directed and reviewed by
+        Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to Plünnecke (1970), Ruzsa (1989), and
+    Petridis (2011).
+
+fidelity:
+  divergences: >-
+    None. Both `Set.IsMulBasisOfOrder` (generating `Set.IsAddBasisOfOrder`) and
+    `Erdos35.erdos_35.variants.plunnecke` match upstream `FormalConjectures` at commit e1528c85
+    verbatim, using Mathlib v4.36.0's built-in `schnirelmannDensity`.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.36.0 (`-Dwarn.sorry=true -DwarningAsError=true -Dpp.unicode.fun=true
+    -DautoImplicit=false -DrelaxedAutoImplicit=false`) and `#print axioms`. No independent human
+    peer review is claimed.
+
+alignment:
+  namespace: "Erdos35"
+  statements:
+    - source: >-
+        Plünnecke (1970): if B ⊆ ℕ is an additive basis of order k with 0 ∈ B and A ⊆ ℕ has
+        d_s(A) > 0, then d_s(A + B) ≥ d_s(A)^(1 - 1/k).
+      lean: "Erdos35.erdos_35.variants.plunnecke"
+      module: "Erdos35PlunneckeProofs.Plunnecke.Solution"
+      status: "proved"
